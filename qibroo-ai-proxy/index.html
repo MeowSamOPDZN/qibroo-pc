@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qibroo AI Proxy — Status</title>
+    <meta name="description" content="Server-side Ask AI proxy status for Qibroo browser, built by MeowSamOP DZN Studio." />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f1fa;
+        --card: #ffffff;
+        --ink: #1a1a2e;
+        --muted: #6f6c88;
+        --accent: #7c3aed;
+        --border: #e6e0f2;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(60% 48% at 15% 100%, rgba(139, 92, 246, 0.28), transparent 72%),
+          radial-gradient(45% 38% at 92% 4%, rgba(167, 139, 250, 0.22), transparent 74%),
+          var(--bg);
+      }
+      main {
+        width: 100%;
+        max-width: 520px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 18px 40px -24px rgba(26, 26, 46, 0.22);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #ecfdf3;
+        color: #067647;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #12b76a;
+      }
+      .badge.warn {
+        background: #fff4ed;
+        color: #b54708;
+      }
+      .badge.warn .dot { background: #f79009; }
+      p {
+        margin: 12px 0 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .rows {
+        margin-top: 20px;
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+        display: grid;
+        gap: 10px;
+        font-size: 13px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .row span:first-child { color: var(--muted); }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        background: #f4f1fa;
+        color: #4c1d95;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="top">
+        <h1>Qibroo AI Proxy</h1>
+        <span id="status-badge" class="badge">
+          <span class="dot"></span>
+          <span id="status-text">Checking...</span>
+        </span>
+      </div>
+      <p>
+        Server-side Ask AI endpoint for the Qibroo browser (phone and PC), built by
+        <strong>MeowSamOP DZN Studio</strong> (owner Sam). No keys or secrets are stored in client apps.
+      </p>
+      <div class="rows">
+        <div class="row">
+          <span>Endpoint</span>
+          <code>POST /api/qibroo-ai</code>
+        </div>
+        <div class="row">
+          <span>Accepted context</span>
+          <span>Question + optional title &amp; selected text</span>
+        </div>
+        <div class="row">
+          <span>Request limit</span>
+          <span>16 KB max, rate-limited per IP</span>
+        </div>
+        <div class="row">
+          <span>Model status</span>
+          <span id="model-status">Checking...</span>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      fetch('/api/status', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var badge = document.getElementById('status-badge');
+          var text = document.getElementById('status-text');
+          var model = document.getElementById('model-status');
+          if (data && data.ok) {
+            text.textContent = data.configured ? 'Live' : 'Missing key';
+            model.textContent = data.configured ? 'Ready' : 'Server key not set';
+            if (!data.configured) badge.classList.add('warn');
+          } else {
+            text.textContent = 'Unavailable';
+            model.textContent = 'Could not verify';
+            badge.classList.add('warn');
+          }
+        })
+        .catch(function () {
+          var badge = document.getElementById('status-badge');
+          document.getElementById('status-text').textContent = 'Offline';
+          document.getElementById('model-status').textContent = 'Unreachable';
+          badge.classList.add('warn');
+        });
+    </script>
+  </body>
+</html>
