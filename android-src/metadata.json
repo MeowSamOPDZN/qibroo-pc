@@ -1,0 +1,6 @@
+{
+  "name": "Qibroo",
+  "description": "Pastel glass mobile browser for Android with Safari-style bottom bar, tab grid, dark mode, wallpapers, and built-in Ask AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
