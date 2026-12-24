@@ -1,0 +1,6 @@
+{
+  "name": "Qibroo PC",
+  "description": "A calm, full-screen desktop browser workspace with spaces, tabs, web search, and an Ask AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
