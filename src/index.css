@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --qibroo-canvas: #ffffff;
+  --qibroo-frame: #f4f1fa;
+  --qibroo-sidebar: #f4f1fa;
+  --qibroo-topbar: #f4f1fa;
+  --qibroo-accent: #7c3aed;
+  --qibroo-ink: #1a1a2e;
+  --qibroo-ink-soft: #4b4764;
+  --qibroo-muted: #8a8aa3;
+  --qibroo-surface: rgba(255, 255, 255, 0.85);
+  --qibroo-surface-active: #ffffff;
+  --qibroo-surface-hover: rgba(255, 255, 255, 0.68);
+  --qibroo-border: #e6e0f2;
+  --qibroo-divider: #e4ddf1;
+  --qibroo-ring: #e6e0f2;
+  --qibroo-shadow-soft: 0 4px 16px -6px rgba(26, 26, 46, 0.1), 0 1px 3px rgba(26, 26, 46, 0.04);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--qibroo-frame);
+  color: var(--qibroo-ink);
+}
+
+/* Smooth chrome transitions when switching between light/dark websites and New Tab */
+.qibroo-chrome-transition {
+  transition:
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qibroo-chrome-btn {
+  color: var(--qibroo-ink-soft);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.qibroo-chrome-btn:hover:not(:disabled) {
+  color: var(--qibroo-ink);
+  background-color: var(--qibroo-surface-hover);
+}
+
+/* Soft luminous ambient glow on the new-tab canvas, rising from bottom with faint top-right lavender wash */
+.qibroo-newtab-glow {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(46% 36% at 96% 2%, rgba(167, 139, 250, 0.28) 0%, rgba(196, 181, 253, 0.1) 50%, transparent 78%),
+    radial-gradient(78% 58% at 14% 106%, rgba(139, 92, 246, 0.56) 0%, rgba(167, 139, 250, 0.3) 34%, rgba(221, 214, 254, 0.08) 62%, transparent 80%),
+    radial-gradient(54% 40% at 48% 114%, rgba(124, 58, 237, 0.32) 0%, rgba(196, 181, 253, 0.1) 46%, transparent 76%);
+}
+
+/* Sidebar surface follows the adaptive frame color smoothly */
+.qibroo-sidebar-surface {
+  background-color: var(--qibroo-sidebar);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.qibroo-pill-shadow {
+  box-shadow:
+    0 10px 30px -12px rgba(26, 26, 46, 0.14),
+    0 2px 8px -2px rgba(124, 58, 237, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.qibroo-soft-shadow {
+  box-shadow: var(--qibroo-shadow-soft);
+}
+
+/* Quiet thin scrollbars for sidebar, search, and AI panel */
+.qibroo-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.qibroo-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.qibroo-scroll::-webkit-scrollbar-thumb {
+  background: rgba(138, 138, 163, 0.24);
+  border-radius: 9999px;
+}
+
+.qibroo-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(138, 138, 163, 0.42);
+}
+
+@keyframes qibroo-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.qibroo-panel-enter {
+  animation: qibroo-panel-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qibroo-drag-region {
+  -webkit-app-region: drag;
+}
+
+.qibroo-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qibroo-panel-enter {
+    animation: none;
+  }
+  .qibroo-chrome-transition,
+  .qibroo-chrome-btn {
+    transition: none;
+  }
+}
